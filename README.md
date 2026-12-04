@@ -14,6 +14,7 @@
     python todo.py list                                      # xem tất cả
     python todo.py list --todo                               # chỉ task chưa xong
     python todo.py list --done                               # chỉ task đã xong
+    python todo.py list --high                               # chỉ task ưu tiên cao
     python todo.py search python                             # tìm theo từ khóa
     python todo.py stats                                     # thống kê
     python todo.py export tasks.csv                          # xuất ra file CSV (mở được bằng Excel)

@@ -37,3 +37,13 @@ class TestPriority(TodoTestCase):
         todo.save_tasks([{"id": 1, "title": "Task cũ", "done": False}])
         _, out = self.run_cli("list")
         self.assertIn("[ ] 1. Task cũ", out)
+
+    def test_list_high_filter(self):
+        self.run_cli("add", "Quan trọng", "--high")
+        self.run_cli("add", "Thường")
+        self.run_cli("add", "Đã xong", "--high")
+        self.run_cli("done", "3")
+        _, out = self.run_cli("list", "--todo", "--high")
+        self.assertIn("Quan trọng", out)
+        self.assertNotIn("Thường", out)
+        self.assertNotIn("Đã xong", out)
