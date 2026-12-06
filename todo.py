@@ -18,6 +18,7 @@ USAGE = """Cách dùng:
   python todo.py done <id>
   python todo.py delete <id>
   python todo.py edit <id> <nội dung mới>
+  python todo.py priority <id> <high|normal|low>
   python todo.py clear"""
 
 
@@ -136,6 +137,17 @@ def edit_task(task_id, new_title):
     print(f"Không tìm thấy task #{task_id}")
 
 
+def set_priority(task_id, level):
+    tasks = load_tasks()
+    for t in tasks:
+        if t["id"] == task_id:
+            t["priority"] = level
+            save_tasks(tasks)
+            print(f"Đã đặt ưu tiên task #{task_id}: {level}")
+            return
+    print(f"Không tìm thấy task #{task_id}")
+
+
 def parse_add_args(args):
     priority = "normal"
     due = None
@@ -212,6 +224,11 @@ def run(argv):
             print("Cách dùng: python todo.py edit <id> <nội dung mới>")
             return 1
         edit_task(int(args[0]), " ".join(args[1:]))
+    elif command == "priority":
+        if len(args) != 2 or not args[0].isdigit() or args[1] not in PRIORITIES:
+            print("Cách dùng: python todo.py priority <id> <high|normal|low>")
+            return 1
+        set_priority(int(args[0]), args[1])
     elif command == "clear":
         clear_done()
     else:
