@@ -47,3 +47,15 @@ class TestPriority(TodoTestCase):
         self.assertIn("Quan trọng", out)
         self.assertNotIn("Thường", out)
         self.assertNotIn("Đã xong", out)
+
+    def test_priority_command_updates_existing_task(self):
+        self.run_cli("add", "Học bài")
+        code, out = self.run_cli("priority", "1", "high")
+        self.assertEqual(code, 0)
+        self.assertIn("Đã đặt ưu tiên task #1: high", out)
+        self.assertEqual(todo.load_tasks()[0]["priority"], "high")
+
+    def test_priority_command_rejects_invalid_level(self):
+        self.run_cli("add", "Học bài")
+        code, _ = self.run_cli("priority", "1", "urgent")
+        self.assertEqual(code, 1)
