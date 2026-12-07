@@ -21,6 +21,7 @@
     python todo.py done 1                                    # đánh dấu hoàn thành
     python todo.py edit 1 Noi dung moi                       # sửa nội dung
     python todo.py priority 1 high                           # đổi mức ưu tiên (high/normal/low)
+    python todo.py due 1 2026-12-30                          # đặt hoặc xóa (none) hạn chót
     python todo.py delete 1                                  # xóa task
     python todo.py clear                                     # xóa mọi task đã hoàn thành
 

@@ -56,3 +56,21 @@ class TestDueDate(TodoTestCase):
         self.run_cli("add", "Thi", "--high", "--due", "2026-12-20")
         _, out = self.run_cli("list")
         self.assertIn("(ưu tiên cao) (hạn 2026-12-20)", out)
+
+    def test_due_command_updates_and_clears_deadline(self):
+        self.run_cli("add", "Ôn thi")
+        code, out = self.run_cli("due", "1", "2026-12-30")
+        self.assertEqual(code, 0)
+        self.assertIn("2026-12-30", out)
+        self.assertEqual(todo.load_tasks()[0]["due"], "2026-12-30")
+
+        code2, out2 = self.run_cli("due", "1", "none")
+        self.assertEqual(code2, 0)
+        self.assertIn("Đã xóa hạn chót", out2)
+        self.assertNotIn("due", todo.load_tasks()[0])
+
+    def test_due_command_rejects_invalid_date(self):
+        self.run_cli("add", "Ôn thi")
+        code, out = self.run_cli("due", "1", "30-12-2026")
+        self.assertEqual(code, 1)
+        self.assertIn("YYYY-MM-DD", out)
