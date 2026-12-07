@@ -19,6 +19,7 @@ USAGE = """Cách dùng:
   python todo.py delete <id>
   python todo.py edit <id> <nội dung mới>
   python todo.py priority <id> <high|normal|low>
+  python todo.py due <id> <YYYY-MM-DD|none>
   python todo.py clear"""
 
 
@@ -148,6 +149,22 @@ def set_priority(task_id, level):
     print(f"Không tìm thấy task #{task_id}")
 
 
+def set_due(task_id, due_str):
+    tasks = load_tasks()
+    for t in tasks:
+        if t["id"] == task_id:
+            if due_str == "none":
+                t.pop("due", None)
+                save_tasks(tasks)
+                print(f"Đã xóa hạn chót task #{task_id}")
+            else:
+                t["due"] = due_str
+                save_tasks(tasks)
+                print(f"Đã đặt hạn chót task #{task_id}: {due_str}")
+            return
+    print(f"Không tìm thấy task #{task_id}")
+
+
 def parse_add_args(args):
     priority = "normal"
     due = None
@@ -229,6 +246,17 @@ def run(argv):
             print("Cách dùng: python todo.py priority <id> <high|normal|low>")
             return 1
         set_priority(int(args[0]), args[1])
+    elif command == "due":
+        if len(args) != 2 or not args[0].isdigit():
+            print("Cách dùng: python todo.py due <id> <YYYY-MM-DD|none>")
+            return 1
+        if args[1] != "none":
+            try:
+                date.fromisoformat(args[1])
+            except ValueError:
+                print("Ngày hạn phải có dạng YYYY-MM-DD")
+                return 1
+        set_due(int(args[0]), args[1])
     elif command == "clear":
         clear_done()
     else:
