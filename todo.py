@@ -11,7 +11,7 @@ PRIORITIES = {"high": "cao", "normal": "", "low": "thấp"}
 
 USAGE = """Cách dùng:
   python todo.py add <nội dung> [--high | --low] [--due YYYY-MM-DD]
-  python todo.py list [--todo | --done] [--high]
+  python todo.py list [--todo | --done] [--high] [--overdue]
   python todo.py search <từ khóa>
   python todo.py stats
   python todo.py export <file.csv>
@@ -72,7 +72,7 @@ def print_tasks(tasks, empty_message):
         print(format_task(t))
 
 
-def list_tasks(only=None, priority=None):
+def list_tasks(only=None, priority=None, overdue_only=False):
     tasks = load_tasks()
     if only == "todo":
         tasks = [t for t in tasks if not t["done"]]
@@ -80,6 +80,12 @@ def list_tasks(only=None, priority=None):
         tasks = [t for t in tasks if t["done"]]
     if priority:
         tasks = [t for t in tasks if t.get("priority", "normal") == priority]
+    if overdue_only:
+        cur = today()
+        tasks = [
+            t for t in tasks
+            if not t["done"] and t.get("due") and date.fromisoformat(t["due"]) < cur
+        ]
     print_tasks(tasks, "Chưa có task nào.")
 
 
@@ -214,7 +220,8 @@ def run(argv):
         elif "--done" in args:
             only = "done"
         priority = "high" if "--high" in args else None
-        list_tasks(only, priority)
+        overdue_only = "--overdue" in args
+        list_tasks(only, priority, overdue_only)
     elif command == "search":
         if not args:
             print("Cách dùng: python todo.py search <từ khóa>")
