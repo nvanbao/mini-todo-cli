@@ -74,3 +74,14 @@ class TestDueDate(TodoTestCase):
         code, out = self.run_cli("due", "1", "30-12-2026")
         self.assertEqual(code, 1)
         self.assertIn("YYYY-MM-DD", out)
+
+    def test_list_overdue_filter(self):
+        self.run_cli("add", "Quá hạn", "--due", "2026-11-30")
+        self.run_cli("add", "Còn hạn", "--due", "2026-12-10")
+        self.run_cli("add", "Đã xong", "--due", "2026-11-01")
+        self.run_cli("done", "3")
+        with patch.object(todo, "today", return_value=date(2026, 12, 1)):
+            _, out = self.run_cli("list", "--overdue")
+        self.assertIn("Quá hạn", out)
+        self.assertNotIn("Còn hạn", out)
+        self.assertNotIn("Đã xong", out)
