@@ -219,7 +219,11 @@ def run(argv):
             only = "todo"
         elif "--done" in args:
             only = "done"
-        priority = "high" if "--high" in args else None
+        priority = None
+        if "--high" in args:
+            priority = "high"
+        elif "--low" in args:
+            priority = "low"
         overdue_only = "--overdue" in args
         list_tasks(only, priority, overdue_only)
     elif command == "search":
