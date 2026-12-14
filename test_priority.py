@@ -59,3 +59,13 @@ class TestPriority(TodoTestCase):
         self.run_cli("add", "Học bài")
         code, _ = self.run_cli("priority", "1", "urgent")
         self.assertEqual(code, 1)
+
+    def test_list_low_priority_filter(self):
+        self.run_cli("add", "A", "--high")
+        self.run_cli("add", "B", "--low")
+        self.run_cli("add", "C")
+        code, out = self.run_cli("list", "--low")
+        self.assertEqual(code, 0)
+        self.assertIn("B (ưu tiên thấp)", out)
+        self.assertNotIn("A", out)
+        self.assertNotIn("C", out)
