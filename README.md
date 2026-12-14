@@ -15,6 +15,7 @@
     python todo.py list --todo                               # chỉ task chưa xong
     python todo.py list --done                               # chỉ task đã xong
     python todo.py list --high                               # chỉ task ưu tiên cao
+    python todo.py list --low                                # chỉ task ưu tiên thấp
     python todo.py list --overdue                            # chỉ task chưa xong đã quá hạn
     python todo.py search python                             # tìm theo từ khóa
     python todo.py stats                                     # thống kê
