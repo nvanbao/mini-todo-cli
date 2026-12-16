@@ -4,7 +4,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from reports import compute_stats, export_csv
+from reports import compute_stats, count_by_priority, export_csv
 
 TODAY = date(2026, 12, 1)
 
@@ -97,3 +97,16 @@ class TestExportCsv(unittest.TestCase):
     def test_file_has_bom_for_excel(self):
         export_csv([{"id": 1, "title": "A", "done": False}], self.path)
         self.assertEqual(self.path.read_bytes()[:3], b"\xef\xbb\xbf")
+
+
+class TestCountByPriority(unittest.TestCase):
+    def test_counts_each_priority(self):
+        tasks = [
+            {"id": 1, "title": "A", "done": False, "priority": "high"},
+            {"id": 2, "title": "B", "done": True},
+            {"id": 3, "title": "C", "done": False, "priority": "low"},
+        ]
+        self.assertEqual(count_by_priority(tasks), {"high": 1, "normal": 1, "low": 1})
+
+    def test_empty_list(self):
+        self.assertEqual(count_by_priority([]), {"high": 0, "normal": 0, "low": 0})
