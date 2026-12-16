@@ -41,3 +41,12 @@ def export_csv(tasks, path):
                 }
             )
     return len(tasks)
+
+
+def count_by_priority(tasks):
+    counts = {"high": 0, "normal": 0, "low": 0}
+    for t in tasks:
+        p = t.get("priority", "normal")
+        if p in counts:
+            counts[p] += 1
+    return counts
