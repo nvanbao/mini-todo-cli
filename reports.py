@@ -50,3 +50,11 @@ def count_by_priority(tasks):
         if p in counts:
             counts[p] += 1
     return counts
+
+
+def overdue_tasks(tasks, today):
+    return [
+        t
+        for t in tasks
+        if not t["done"] and t.get("due") and date.fromisoformat(t["due"]) < today
+    ]
