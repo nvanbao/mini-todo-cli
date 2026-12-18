@@ -4,7 +4,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from reports import compute_stats, count_by_priority, export_csv
+from reports import compute_stats, count_by_priority, export_csv, overdue_tasks
 
 TODAY = date(2026, 12, 1)
 
@@ -110,3 +110,15 @@ class TestCountByPriority(unittest.TestCase):
 
     def test_empty_list(self):
         self.assertEqual(count_by_priority([]), {"high": 0, "normal": 0, "low": 0})
+
+
+class TestOverdueTasks(unittest.TestCase):
+    def test_returns_only_open_overdue_tasks(self):
+        tasks = [
+            {"id": 1, "title": "A", "done": False, "due": "2026-11-30"},
+            {"id": 2, "title": "B", "done": False, "due": "2026-12-01"},
+            {"id": 3, "title": "C", "done": True, "due": "2026-11-01"},
+            {"id": 4, "title": "D", "done": False},
+        ]
+        res = overdue_tasks(tasks, TODAY)
+        self.assertEqual([t["id"] for t in res], [1])
