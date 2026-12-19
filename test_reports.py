@@ -4,7 +4,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from reports import compute_stats, count_by_priority, export_csv, overdue_tasks
+from reports import compute_stats, count_by_priority, due_soon_tasks, export_csv, overdue_tasks
 
 TODAY = date(2026, 12, 1)
 
@@ -122,3 +122,15 @@ class TestOverdueTasks(unittest.TestCase):
         ]
         res = overdue_tasks(tasks, TODAY)
         self.assertEqual([t["id"] for t in res], [1])
+
+
+class TestDueSoonTasks(unittest.TestCase):
+    def test_returns_tasks_due_within_days(self):
+        tasks = [
+            {"id": 1, "title": "A", "done": False, "due": "2026-12-01"},
+            {"id": 2, "title": "B", "done": False, "due": "2026-12-04"},
+            {"id": 3, "title": "C", "done": False, "due": "2026-12-05"},
+            {"id": 4, "title": "D", "done": True, "due": "2026-12-02"},
+        ]
+        res = due_soon_tasks(tasks, TODAY, days=3)
+        self.assertEqual([t["id"] for t in res], [1, 2])
