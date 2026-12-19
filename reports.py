@@ -58,3 +58,14 @@ def overdue_tasks(tasks, today):
         for t in tasks
         if not t["done"] and t.get("due") and date.fromisoformat(t["due"]) < today
     ]
+
+
+def due_soon_tasks(tasks, today, days=3):
+    result = []
+    for t in tasks:
+        if t["done"] or not t.get("due"):
+            continue
+        delta = (date.fromisoformat(t["due"]) - today).days
+        if 0 <= delta <= days:
+            result.append(t)
+    return result
