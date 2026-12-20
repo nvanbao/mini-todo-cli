@@ -69,3 +69,15 @@ def due_soon_tasks(tasks, today, days=3):
         if 0 <= delta <= days:
             result.append(t)
     return result
+
+
+def completion_rate_by_priority(tasks):
+    rates = {}
+    for p in ("high", "normal", "low"):
+        group = [t for t in tasks if t.get("priority", "normal") == p]
+        if not group:
+            rates[p] = 0
+        else:
+            done = sum(1 for t in group if t["done"])
+            rates[p] = round(done * 100 / len(group))
+    return rates
