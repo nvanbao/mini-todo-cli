@@ -4,7 +4,14 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from reports import compute_stats, count_by_priority, due_soon_tasks, export_csv, overdue_tasks
+from reports import (
+    completion_rate_by_priority,
+    compute_stats,
+    count_by_priority,
+    due_soon_tasks,
+    export_csv,
+    overdue_tasks,
+)
 
 TODAY = date(2026, 12, 1)
 
@@ -134,3 +141,16 @@ class TestDueSoonTasks(unittest.TestCase):
         ]
         res = due_soon_tasks(tasks, TODAY, days=3)
         self.assertEqual([t["id"] for t in res], [1, 2])
+
+
+class TestCompletionRateByPriority(unittest.TestCase):
+    def test_calculates_percentage_per_priority(self):
+        tasks = [
+            {"id": 1, "title": "A", "done": True, "priority": "high"},
+            {"id": 2, "title": "B", "done": False, "priority": "high"},
+            {"id": 3, "title": "C", "done": True},
+        ]
+        self.assertEqual(
+            completion_rate_by_priority(tasks),
+            {"high": 50, "normal": 100, "low": 0},
+        )
