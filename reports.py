@@ -81,3 +81,12 @@ def completion_rate_by_priority(tasks):
             done = sum(1 for t in group if t["done"])
             rates[p] = round(done * 100 / len(group))
     return rates
+
+
+def overdue_count_by_priority(tasks, today):
+    counts = {"high": 0, "normal": 0, "low": 0}
+    for t in overdue_tasks(tasks, today):
+        p = t.get("priority", "normal")
+        if p in counts:
+            counts[p] += 1
+    return counts
