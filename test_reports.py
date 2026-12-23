@@ -10,6 +10,7 @@ from reports import (
     count_by_priority,
     due_soon_tasks,
     export_csv,
+    overdue_count_by_priority,
     overdue_tasks,
 )
 
@@ -153,4 +154,17 @@ class TestCompletionRateByPriority(unittest.TestCase):
         self.assertEqual(
             completion_rate_by_priority(tasks),
             {"high": 50, "normal": 100, "low": 0},
+        )
+
+
+class TestOverdueCountByPriority(unittest.TestCase):
+    def test_counts_overdue_by_priority(self):
+        tasks = [
+            {"id": 1, "title": "A", "done": False, "priority": "high", "due": "2026-11-30"},
+            {"id": 2, "title": "B", "done": False, "due": "2026-11-29"},
+            {"id": 3, "title": "C", "done": True, "priority": "low", "due": "2026-11-01"},
+        ]
+        self.assertEqual(
+            overdue_count_by_priority(tasks, TODAY),
+            {"high": 1, "normal": 1, "low": 0},
         )
